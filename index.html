@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Famous people</title>
+</head>
+
+<body>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            color: white;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: black;
+        }
+
+        .card {
+            display: flex;
+            width: 50%;
+            background-color: rgb(123, 123, 123);
+            border: 2px solid white;
+            overflow: hidden;
+        }
+
+        img {
+            width: 500px;
+            height: auto;
+            object-fit: cover;
+            display: block;
+            border-right: 2px solid white;
+
+        }
+
+        button {
+            background-color: rgb(61, 61, 61);
+            color: white;
+            box-shadow: none;
+            padding: 1%;
+            width: 10%;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button:hover {
+            background-color: rgb(100, 100, 100);
+            color: white;
+        }
+
+        .wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            margin-top: 10%;
+        }
+
+        .textArea {
+            color: white;
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            height: 100px;
+            padding: 5%;
+
+        }
+
+        .textArea p {
+            margin-top: 15px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            margin-top: 5%;
+        }
+
+        .area {
+            margin: 5px;
+            width: 100%;
+            text-align: center;
+        }
+    </style>
+
+    <div class="wrapper">
+
+        <h1>Цитаты великих людей</h1>
+
+        <div class="card">
+            <div class="img">
+                <img id="imgs" src="./img/Darwin.jpg" alt="Darwin">
+            </div>
+
+            <div class="area">
+
+                <div class="textArea">
+                    <h2 id="names">Чарлз Дарвин</h2>
+                    <p id="texts"> Человек, который осмеливается потратить впустую час времени, еще не осознал цену
+                        жизни
+                    </p>
+                </div>
+
+                <div class="buttons">
+                    <button id="back">Назад</button>
+                    <button id="next">Вперед</button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+        var names = new Array(
+            "Чарльз Дарвин", "Альбет Эйнштейн", "Никола Тесла"
+        );
+        var currentName = 0;
+
+        var text = new Array(
+            "Человек, который осмеливается потратить впустую час времени, еще не осознал цену жизни", "Жизнь — как вождение велосипеда. Чтобы сохранить равновесие, ты должен двигаться",
+            "В беспрерывном одиночестве ум становится все острее"
+        );
+        var currentText = 0;
+
+        var imgs = new Array(
+            "./img/Darwin.jpg", "./img/albert.jpg", "./img/Tesla.jpg"
+
+        );
+        var currentIMG = 0;
+
+        var btnBack = document.getElementById("back");
+        var btnNext = document.getElementById("next");
+
+        btnBack.addEventListener("click", function () {
+            if (currentIMG === 0) {
+                currentIMG = imgs.length - 1;
+            } else {
+                currentIMG--;
+            }
+
+            if (currentText === 0) {
+                currentText = text.length - 1;
+            } else {
+                currentText--;
+            }
+
+            if (currentName === 0) {
+                currentName = names.length - 1;
+            } else {
+                currentName--;
+            }
+
+            document.getElementById("imgs").src = imgs[currentIMG];
+            document.getElementById("texts").textContent = text[currentText];
+            document.getElementById("names").textContent = names[currentName];
+
+            return false;
+        });
+
+        btnNext.addEventListener("click", function () {
+            currentIMG++;
+            currentText++;
+            currentName++;
+            if (currentIMG == imgs.length) {
+                currentIMG = 0;
+            }
+
+            if (currentText == text.length) {
+                currentText = 0;
+            }
+
+            if (currentName == names.length) {
+                currentName = 0;
+            }
+
+            document.getElementById("imgs").src = imgs[currentIMG];
+            document.getElementById("texts").textContent = text[currentText];
+            document.getElementById("names").textContent = names[currentName];
+            return false;
+        });
+
+    </script>
+</body>
+
+</html>
